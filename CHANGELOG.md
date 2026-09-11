@@ -7,6 +7,30 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 
 ## [Unreleased]
 
+## [2.1.50] - 2026-09-11
+
+### Changed
+
+- Pin `aioncoreVersion` → `v0.1.60-findesk-core.8`.
+
+### Added
+
+- Host Capability Gateway (proposal 0038): plugins declare `hostCapabilities` on
+  `findesk.sidecars[]`; v1 catalog is `extract` only — loopback gateway with
+  per-plugin token, `dataRoot` jail, and `@findesk/sdk/sidecar/hostCapabilities`.
+  Distros bump the SDK pin and sidecar `versionPin` to consume. Adapter POSTs
+  aioncore `/api/internal/host-extract` (paired `Geeksfino/findesk-core#296`,
+  included in the `.8` tag). Scanned PDF OCR still requires `bundled-ocr` in the
+  installer extraResources tree (Win x64 / Mac arm64); Linux has no native OCR
+  and fails closed with `ocr_backend_unavailable`.
+
+### Bundled components
+
+- `aioncoreVersion`: `v0.1.60-findesk-core.8`
+- `finclawVersion`: `v0.12.8`
+- `finsafeVersion`: `v0.9.41`
+- `officecliVersion`: `v1.0.145`
+
 ## [2.1.49] - 2026-09-02
 
 ### Changed
