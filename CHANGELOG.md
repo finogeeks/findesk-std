@@ -7,6 +7,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 
 ## [Unreleased]
 
+## [2.1.53] - 2026-10-10
+
+### Changed
+
+- Pin `finclawVersion` → `v0.14.3` (opted-in MCP tool screenshots reach the
+  next vision request; paired `finogeeks/finclaw-cli` v0.14.3). Computer use
+  stays off unless the tenant pack sets `policy.computerUse`.
+
+### Bundled components
+
+- `aioncoreVersion`: `v0.1.60-findesk-core.10`
+- `finclawVersion`: `v0.14.3`
+- `finsafeVersion`: `v0.9.41`
+- `officecliVersion`: `v1.0.145`
+
 ## [2.1.52] - 2026-10-10
 
 ### Changed
