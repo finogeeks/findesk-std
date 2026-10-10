@@ -7,6 +7,37 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 
 ## [Unreleased]
 
+## [2.1.52] - 2026-10-10
+
+### Changed
+
+- Pin `aioncoreVersion` → `v0.1.60-findesk-core.10` (host computer-use MCP
+  injection for ACP / finclaw sessions, revocation on consent-off; paired
+  `Geeksfino/findesk-core#366`, `Geeksfino/findesk#505`). Computer use stays
+  off unless the tenant pack sets `policy.computerUse`.
+
+### Bundled components
+
+- `aioncoreVersion`: `v0.1.60-findesk-core.10`
+- `finclawVersion`: `v0.12.8`
+- `finsafeVersion`: `v0.9.41`
+- `officecliVersion`: `v1.0.145`
+
+## [2.1.51] - 2026-09-17
+
+### Changed
+
+- Pin `aioncoreVersion` → `v0.1.60-findesk-core.9` (Windows ACP host MCP:
+  `move_match` / `conversation_cron` / Pi `--exclude-tools bash`; paired
+  `Geeksfino/findesk-core#334`).
+
+### Bundled components
+
+- `aioncoreVersion`: `v0.1.60-findesk-core.9`
+- `finclawVersion`: `v0.12.8`
+- `finsafeVersion`: `v0.9.41`
+- `officecliVersion`: `v1.0.145`
+
 ## [2.1.50] - 2026-09-11
 
 ### Changed
