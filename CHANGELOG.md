@@ -17,7 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 
 ### Bundled components
 
-- `aioncoreVersion`: `v0.1.60-findesk-core.10`
+- `findesk-core`: `v0.1.60-findesk-core.10`
 - `finclawVersion`: `v0.14.3`
 - `finsafeVersion`: `v0.9.41`
 - `officecliVersion`: `v1.0.145`
