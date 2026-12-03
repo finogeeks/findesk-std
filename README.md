@@ -83,6 +83,49 @@ you do not need separate product checkouts.
 
 Copy `integrity` from the matching `.lock.snippet.json` or `.sha256` asset (prefix with `sha256-`).
 
+## Online update
+
+A distribution repo can publish an update feed that installed FinDesk apps check, so a user can download a newer build. GitHub Releases is one place to host that feed. The same publish path also supports S3-compatible object storage (including Aliyun OSS), rsync, a local or mounted directory, and an external pipeline you run yourself.
+
+Configure this in `pack/tenant.json`:
+
+- `release.channel`: `stable` or `beta` enables the updater. `internal` or `none` disables it.
+- `release.onlineUpdate`: where the installed app reads the feed.
+  - `githubRepo`: a public `owner/repo` for GitHub Releases.
+  - `feedUrl`: a generic HTTPS origin. When both are set, `feedUrl` wins.
+- `release.publish.adapter`: where publish uploads the feed. One of `github`, `s3`, `rsync`, `file`, or `external`.
+
+Object-storage example:
+
+```json
+"release": {
+  "channel": "stable",
+  "onlineUpdate": {
+    "feedUrl": "https://updates.example.com/mydistro"
+  },
+  "publish": {
+    "adapter": "s3",
+    "bucket": "example-updates",
+    "prefix": "mydistro",
+    "endpoint": "https://oss-cn-hangzhou.aliyuncs.com",
+    "region": "cn-hangzhou"
+  }
+}
+```
+
+Do not put credentials in the pack. Use environment variables only: `GH_TOKEN` for `github`; `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and optional `AWS_SESSION_TOKEN` for `s3`; `RSYNC_SSH_KEY` or ssh-agent for `rsync`. `file` needs no credentials. `external` skips the upload so your own pipeline can do it.
+
+Scaffolding can write this block. `--update-origin` is `github`, `generic`, `external`, or `none`. With `generic`, set `--publish-adapter` to `s3`, `rsync`, or `file`.
+
+After `bun run dist`, publish the feed from the distribution repo root:
+
+```bash
+bun run publish:online-update -- --out-dir "$FINDESK_PLATFORM/out" --dry-run
+bun run publish:online-update -- --out-dir "$FINDESK_PLATFORM/out"
+```
+
+`findesk.lock.json` must pin findesk-std 2.1.41 or newer to publish through these adapters. Feed layout, the channel file each platform downloads, and the smoke check are in [update-feed](./template/docs/update-feed.md).
+
 ## Offline / air-gapped
 
 Download the same `.tar.gz` once, place it under `artifacts/` in the distribution repo, and pin a
