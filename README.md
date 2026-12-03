@@ -42,7 +42,9 @@ Template docs live under [`template/docs/`](./template/docs/)
 [`plugin-developer-guide`](./template/docs/plugin-developer-guide.md)
 (scaffold → MCP → doctor), and
 [`plugin-tools`](./template/docs/plugin-tools.md) (plugin MCP for Guid:
-`ctx.tools` declare vs `agentSeed` attach).
+`ctx.tools` declare vs `agentSeed` attach), and
+[`update-feed`](./template/docs/update-feed.md) (online update origin + publish
+adapters).
 Agent skills after scaffold: `dist-packaging`, `dist-private-plugin` (see
 `template/AGENTS.md`).
 
