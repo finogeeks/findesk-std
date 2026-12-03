@@ -79,6 +79,49 @@ manifest）。其余 prepare 阶段拉取由 SDK 工具处理——你**不需�
 
 从对应的 `.lock.snippet.json` 或 `.sha256` 资产复制 `integrity`（使用 `sha256-` 前缀）。
 
+## 在线升级
+
+分发仓库可以发布更新源，已安装的 FinDesk 应用会检查它并下载新版本。GitHub Releases 只是其中一种托管方式。同一条发布路径还支持兼容 S3 的对象存储（包括阿里云 OSS）、rsync、本地或挂载目录，以及由你们自己的流水线完成上传（`external`）。
+
+在 `pack/tenant.json` 中配置：
+
+- `release.channel`：`stable` 或 `beta` 打开 updater；`internal` 或 `none` 关闭。
+- `release.onlineUpdate`：已安装应用从哪里读取更新源。
+  - `githubRepo`：GitHub Releases 的公开 `owner/repo`。
+  - `feedUrl`：通用 HTTPS 源。两者同时存在时，使用 `feedUrl`。
+- `release.publish.adapter`：发布命令把更新源上传到哪里。取值为 `github`、`s3`、`rsync`、`file` 或 `external`。
+
+对象存储示例：
+
+```json
+"release": {
+  "channel": "stable",
+  "onlineUpdate": {
+    "feedUrl": "https://updates.example.com/mydistro"
+  },
+  "publish": {
+    "adapter": "s3",
+    "bucket": "example-updates",
+    "prefix": "mydistro",
+    "endpoint": "https://oss-cn-hangzhou.aliyuncs.com",
+    "region": "cn-hangzhou"
+  }
+}
+```
+
+密钥不要写进 pack，只通过环境变量提供：`github` 用 `GH_TOKEN`；`s3` 用 `AWS_ACCESS_KEY_ID`、`AWS_SECRET_ACCESS_KEY`，以及可选的 `AWS_SESSION_TOKEN`；`rsync` 用 `RSYNC_SSH_KEY` 或 ssh-agent。`file` 不需要凭据。`external` 会跳过上传，改由你们自己的流水线完成。
+
+脚手架可以写入这块配置。`--update-origin` 取 `github`、`generic`、`external` 或 `none`。使用 `generic` 时，把 `--publish-adapter` 设为 `s3`、`rsync` 或 `file`。
+
+`bun run dist` 之后，在分发仓库根目录发布更新源：
+
+```bash
+bun run publish:online-update -- --out-dir "$FINDESK_PLATFORM/out" --dry-run
+bun run publish:online-update -- --out-dir "$FINDESK_PLATFORM/out"
+```
+
+要通过这些适配器发布，`findesk.lock.json` 必须固定 findesk-std 2.1.41 或更新版本。目录布局、各平台下载的 channel 文件和冒烟检查见 [update-feed](./template/docs/update-feed.zh-CN.md)。
+
 ## 离线 / 气隙环境
 
 将同一 `.tar.gz` 下载一次，放到分发仓库的 `artifacts/` 下，并在 lock 中使用**相对路径**
