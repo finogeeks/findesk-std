@@ -62,10 +62,9 @@ Each [GitHub Release](https://github.com/finogeeks/findesk-std/releases) tagged 
 | `findesk-desktop-sdk-<semver>.manifest.json` | Build metadata (`gitSha`, `aioncoreVersion`, `finclawVersion`, `finsafeVersion`, …) |
 | `SHA256SUMS` | Release-wide checksums |
 
-Runtime binaries for published desktop triples are **baked into the SDK** under
-`resources/bundled-aioncore/` and `resources/bundled-findesk-services/` (see the
-release manifest). Remaining prepare-time fetches are handled by the SDK tooling —
-you do not need separate product checkouts.
+The FinDesk core runtime for published desktop triples is **baked into the SDK**
+(see the release manifest). Remaining prepare-time fetches are handled by the SDK
+tooling — you do not need separate product checkouts.
 
 ## Pin from a distribution repo (online)
 
