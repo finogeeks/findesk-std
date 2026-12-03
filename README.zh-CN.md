@@ -60,9 +60,8 @@ bun run start
 | `findesk-desktop-sdk-<semver>.manifest.json` | 构建元数据（`gitSha`、`aioncoreVersion`、`finclawVersion`、`finsafeVersion` 等） |
 | `SHA256SUMS` | 整次 Release 的校验和 |
 
-已发布桌面三元组的运行时二进制**已烘焙进 SDK**，位于
-`resources/bundled-aioncore/` 与 `resources/bundled-findesk-services/`（见
-Release manifest）。其余 prepare 阶段拉取由 SDK 工具处理——你**不需要**单独的产品源码 checkout。
+已发布桌面三元组的 FinDesk 核心运行时**已烘焙进 SDK**（见 Release
+manifest）。其余 prepare 阶段拉取由 SDK 工具处理——你**不需要**单独的产品源码 checkout。
 
 ## 在分发仓库中固定版本（在线）
 
