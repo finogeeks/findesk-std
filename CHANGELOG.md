@@ -2,10 +2,23 @@
 
 Public release notes for `finogeeks/findesk-std` desktop SDK artifacts.
 
-Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
-`Geeksfino/findesk` `package.json` `version` for the published tag.
+Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match the FinDesk SDK semver published as the GitHub Release tag on this repository.
 
 ## [Unreleased]
+
+## [2.1.54] - 2026-12-11
+
+### Changed
+
+- Pin `findesk-core` to `v0.1.60-findesk-core.12`.
+- Baked desktop runtimes are Mac Apple silicon, Mac Intel, and Windows x64. Linux is not included in this package.
+
+### Bundled components
+
+- `findesk-core`: `v0.1.60-findesk-core.12`
+- `finclawVersion`: `v0.15.0`
+- `finsafeVersion`: `v0.9.41`
+- `officecliVersion`: `v1.0.145`
 
 ## [2.1.53] - 2026-10-10
 
@@ -27,8 +40,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 ### Changed
 
 - Pin `aioncoreVersion` → `v0.1.60-findesk-core.10` (host computer-use MCP
-  injection for ACP / finclaw sessions, revocation on consent-off; paired
-  `Geeksfino/findesk-core#366`, `Geeksfino/findesk#505`). Computer use stays
+  injection for ACP / finclaw sessions, revocation on consent-off). Computer use stays
   off unless the tenant pack sets `policy.computerUse`.
 
 ### Bundled components
@@ -43,8 +55,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 ### Changed
 
 - Pin `aioncoreVersion` → `v0.1.60-findesk-core.9` (Windows ACP host MCP:
-  `move_match` / `conversation_cron` / Pi `--exclude-tools bash`; paired
-  `Geeksfino/findesk-core#334`).
+  `move_match` / `conversation_cron` / Pi `--exclude-tools bash`).
 
 ### Bundled components
 
@@ -61,12 +72,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 
 ### Added
 
-- Host Capability Gateway (proposal 0038): plugins declare `hostCapabilities` on
+- Host Capability Gateway: plugins declare `hostCapabilities` on
   `findesk.sidecars[]`; v1 catalog is `extract` only — loopback gateway with
   per-plugin token, `dataRoot` jail, and `@findesk/sdk/sidecar/hostCapabilities`.
   Distros bump the SDK pin and sidecar `versionPin` to consume. Adapter POSTs
-  aioncore `/api/internal/host-extract` (paired `Geeksfino/findesk-core#296`,
-  included in the `.8` tag). Scanned PDF OCR still requires `bundled-ocr` in the
+ . Scanned PDF OCR still requires `bundled-ocr` in the
   installer extraResources tree (Win x64 / Mac arm64); Linux has no native OCR
   and fails closed with `ocr_backend_unavailable`.
 
@@ -207,15 +217,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 
 ### Added
 
-- Plugin tool surface (proposal 0037): plugins declare Guid/agent tools via
+- Plugin tool surface : plugins declare Guid/agent tools via
   `ctx.tools`; distros attach catalog MCP names in `agentSeed`. Public how-to:
-  `template/docs/plugin-tools.md` (EN) and `plugin-tools.zh-CN.md` (#394).
+  `template/docs/plugin-tools.md` (EN) and `plugin-tools.zh-CN.md` .
 
 ### Fixed
 
 - Renderer launch-failed reload storms, HTML preview path traversal, ACP
-  relative images, and web-host LAN/upload/PREBUILDS_ONLY fixes (#396, #395,
-  #393, #392).
+  relative images, and web-host LAN/upload/PREBUILDS_ONLY fixes .
 
 ### Changed
 
@@ -233,16 +242,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 ### Added
 
 - Guid fleet MCP wildcard (`sessionMcpAttachments["*"]`), sidecar Bearer
-  on product-wired upsert, and Guid landing prefill (#390). White-label
+  on product-wired upsert, and Guid landing prefill . White-label
   boards can attach a product MCP to every hired Guid session.
-- FinClaw continuation UX (#389).
-- DeepSeek Harness catalog ACP; Codex denied in the runtime catalog (#368).
+- FinClaw continuation UX .
+- DeepSeek Harness catalog ACP; Codex denied in the runtime catalog .
 
 ### Fixed
 
-- ShadowView heading-size markup (#387) and Arco Spin vertical centering
-  (#373).
-- Streaming markdown / finish-stamp alignment with `contentPhase` (#372).
+- ShadowView heading-size markup  and Arco Spin vertical centering
+  .
+- Streaming markdown / finish-stamp alignment with `contentPhase` .
 
 ### Changed
 
@@ -260,18 +269,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 
 ### Added
 
-- Generic update origin (proposal 0032): pluggable publish adapters
+- Generic update origin : pluggable publish adapters
   (`github` / `s3` / `rsync` / `file` / `external`) behind `--publish` on
   the existing `publishOnlineUpdate.ts` CLI. Distros configure
   `release.publish` (non-secret); the 0027 prepare-only path stays when
   `--publish` is omitted. Publish-time signature gate, doctor
-  update-origin checks + `--probe` (#333).
-- Structured question card for `AskUserQuestion` (#330).
+  update-origin checks + `--probe` .
+- Structured question card for `AskUserQuestion` .
 
 ### Fixed
 
-- Shared Skill Hub install allowlist; unpackaged white flash (#328).
-- GitHub Issues when git remote is named Origin (#329).
+- Shared Skill Hub install allowlist; unpackaged white flash .
+- GitHub Issues when git remote is named Origin .
 
 ### Changed
 
@@ -288,16 +297,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 
 ### Added
 
-- Online-update feed contract (proposal 0027): shared `updateChannel` matrix,
+- Online-update feed contract : shared `updateChannel` matrix,
   `${executableName}` installer names, and `publishOnlineUpdate.ts` which
   dual-writes `latest-arm64-mac.yml`, rewrites hyphen/dot urls onto disk
   names, and uploads only yml-referenced assets plus required channel files
-  (#327).
+  .
 
 ### Fixed
 
 - Quit no longer warns `FinclawCronSync` `fetch failed` after aioncore has
-  already stopped (#326).
+  already stopped .
 
 ### Changed
 
@@ -314,8 +323,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 
 ### Added
 
-- In-app agent browser tabs (single-target CDP bridge; default on) (#324).
-- Upstream watch digest shows the AionUi / AionCore release being scanned (#323).
+- In-app agent browser tabs (single-target CDP bridge; default on) .
+- Upstream watch digest shows the AionUi / AionCore release being scanned .
 
 ### Changed
 
@@ -338,9 +347,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 ### Added
 
 - Plugin System 2.0: `FinDeskPlugin` / fibers / Settings → Plugins workstation
-  deny list (#310).
-- Sidecar `injectHostLlm: false` so own-model plugins skip Hub LLM inject (#308).
-- Cron projection writer (default still `legacy_remirror`) (#309).
+  deny list .
+- Sidecar `injectHostLlm: false` so own-model plugins skip Hub LLM inject .
+- Cron projection writer (default still `legacy_remirror`) .
 
 ### Changed
 
@@ -359,8 +368,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 ### Added
 
 - Distro-scoped online update: GitHub Releases / optional generic feed via `release.onlineUpdate`, channel gate, and electron-builder publish overlay.
-
-## [Unreleased]
 
 ## [2.1.36] - 2026-08-12
 
@@ -414,7 +421,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 
 ### Added
 
-- `host.plugins.capture` (Proposal 0025): opt-in Screen Recording capture for
+- `host.plugins.capture` : opt-in Screen Recording capture for
   plugins, plus sidecar status `authToken` for runtime bearer auth.
 - Optional `headers` on `host.plugins.mcp.upsertHttp` so streamable HTTP MCP
   entries can send `Authorization` (Skill Recorder `/mcp`).
@@ -445,7 +452,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 
 ### Added
 
-- Security Center & network governance (Proposal 0023): settings UI for egress
+- Security Center & network governance : settings UI for egress
   posture (open / controlled / locked), allowlist editing, deny toasts with
   allow-once, audit panel, permission-health recheck, and distribution network
   floor support.
@@ -480,13 +487,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 
 ### Added
 
-- Distribution-configured ChatKit / FinSkills hub URLs (Proposal 0024): optional
+- Distribution-configured ChatKit / FinSkills hub URLs : optional
   `integrations` on `pack/tenant.json`, materialize into brand, seed-once into
   Settings, optional `hubUrlsLocked` for org-managed read-only hubs. Distro
   template docs: `docs/hub-urls.md`.
 - Peer Share **Path H**: direct peer chat without local relay LLM, streaming UI,
   Guid Peers picker contributions, progress/probe/reconnect contracts
-  ([#174](https://github.com/Geeksfino/findesk/pull/174)).
+  .
 
 ### Fixed
 
@@ -544,11 +551,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 
 ### Added
 
-- Generic plugin sidecars and plugin platform privileges (proposal 0022); remove
-  first-party Knowledge Vault plugin ([#169](https://github.com/Geeksfino/findesk/pull/169)).
-- Agent-control delete/provision APIs and My Agents management UX ([#160](https://github.com/Geeksfino/findesk/pull/160)).
+- Generic plugin sidecars and plugin platform privileges ; remove
+  first-party Knowledge Vault plugin.
+- Agent-control delete/provision APIs and My Agents management UX.
 - Cron platform phase 1 (desktop), Peer Share inbound env fix, and incremental
-  build source-hash fix ([#151](https://github.com/Geeksfino/findesk/pull/151)).
+  build source-hash fix.
 
 ### Changed
 
@@ -569,7 +576,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 - Guid runtime picker: distribution `extraAllowedProviders` from the same
   `runtime-policy.json` as backend admission (shared path resolution with
   unpackaged Electron fallback).
-- My Agents / create-modal visual polish (proposal 0020 Phase A): portraits,
+- My Agents / create-modal visual polish: portraits,
   featured-tile imagery, human subtitles, token-based hover/scrim; tenant-pack
   `brand.agentVisuals` → `__FINDESK_BRAND__` with `resolveAgentVisual`
   precedence; Agent Store `iconAsset` enrichment via host `listPersonas`.
@@ -588,7 +595,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
   `scripts/watch-findesk-std.sh` — opens `upstream:findesk-std` issues when the
   lock pin lags the latest public SDK (no auto bump).
 - Maintainer train: `scripts/stack/detect-core-drift.sh` + `core-drift-watch.yml`
-  (see Geeksfino/findesk `findesk-docs/contributing/core-sdk-release-train.md`).
+  (see the core SDK release train checklist in FinDesk maintainer documentation).
 
 ## [2.1.20] - 2026-08-01
 
@@ -596,7 +603,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 
 - White-label `prepareAioncore`: reuse SDK-baked binaries even when an empty
   `managed-resources/` leftover is present; avoid wiping the bake and hitting
-  private `Geeksfino/findesk-core` download URLs that 404 without `GH_TOKEN`.
+  private findesk-core release download URLs that 404 without `GH_TOKEN`.
 - Private release download fallback now tries the GitHub Releases API
   (`Accept: application/octet-stream`) after `gh`, with clearer auth errors.
 - White-label missing-binary errors point at SDK cache / `FINDESK_PLATFORM`
@@ -607,7 +614,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 - Pin `aioncoreVersion` → `v0.1.50-findesk-core.1`.
 - Pin `finclawVersion` → `v0.10.7`.
 - Pin `finsafeVersion` → `v0.9.29` (Windows AppContainer warm-launch ACL/ProjFS
-  fast paths; pairs with Geeksfino/findesk-core#104 narrow Windows policy paths).
+  fast paths).
 
 ### Desktop (included since 2.1.19)
 
@@ -645,7 +652,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 - Pin `aioncoreVersion` → `v0.1.43-findesk-core.7` (complete `findesk-services`
   assets including **findesk-meeting** on all release matrix triples).
 - Pack bakes `aioncore` + `findesk-services` for `darwin-arm64`, `darwin-x64`,
-  `linux-x64`, and `win32-x64` so white-label customers do not need Geeksfino
+  `linux-x64`, and `win32-x64` so white-label customers do not need private registry
   tokens at `dist` time for those platforms.
 
 ## [2.1.16] - 2026-07-21
@@ -654,7 +661,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match
 
 - SDK tarball now **bakes** `aioncore` + complete `findesk-services`
   (compliance, trade, **meeting**) under `resources/bundled-*` for common
-  desktop triples so white-label `dist` does not need private Geeksfino access.
+  desktop triples so white-label `dist` does not need private platform registry access.
 - Re-publish of `findesk-desktop-sdk-2.1.16` assets (integrity digest changes —
   update `findesk.lock.json`).
 
