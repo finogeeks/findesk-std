@@ -1,0 +1,377 @@
+# White-label FinSAFE Windows candidate (scaffold).
+# init-identity.sh sets security_domain_id to <tenantId>.shared.
+# Do not ship findesk.shared or finsafe.shared — white-label prepare rejects those.
+# Policy body matches the Findesk stock windows-security.yaml; tighten per customer.
+schema_version: 1
+platform: windows
+security_domain_id: example.shared
+integrations:
+- dsh
+- workbuddy
+policy:
+  filesystem_coverage:
+    root: read_write
+    rules:
+    - id: host-recycle-bin
+      source: windows_mandatory
+      path: '$Recycle.Bin'
+      access: host
+      lifecycle: existing
+      inheritance: descendants
+  filesystem:
+  - id: dsh-home
+    source: dsh_compatibility
+    path: '{dsh_data_dir}'
+    access: read_write
+    lifecycle: prepare_created
+    inheritance: descendants
+  - id: dsh-default-workspace
+    source: dsh_compatibility
+    path: '{dsh_documents_dir}/deepseek-harness/default-workspace'
+    access: read_write
+    lifecycle: prepare_created
+    inheritance: descendants
+  - id: dsh-node-temp
+    source: dsh_compatibility
+    path: '{dsh_node_temp_dir}'
+    access: read_write
+    lifecycle: prepare_created
+    inheritance: descendants
+  - id: workbuddy-artifact-drag
+    source: workbuddy_compatibility
+    path: '{workbuddy_electron_temp_dir}/workbuddy-artifact-drag'
+    access: read_write
+    lifecycle: prepare_created
+    inheritance: descendants
+  - id: codebuddy-home
+    source: workbuddy_compatibility
+    path: '{workbuddy_home_dir}/.codebuddy'
+    access: read_write
+    lifecycle: prepare_created
+    inheritance: descendants
+  - id: sheetagent-home
+    source: workbuddy_compatibility
+    path: '{workbuddy_home_dir}/.sheetagent'
+    access: read_write
+    lifecycle: prepare_created
+    inheritance: descendants
+  - id: workbuddy-home
+    source: workbuddy_compatibility
+    path: '{workbuddy_home_dir}/.workbuddy'
+    access: read_write
+    lifecycle: prepare_created
+    inheritance: descendants
+  - id: workbuddy-key-fallback
+    source: workbuddy_compatibility
+    path: '{workbuddy_home_dir}/.workbuddy-key-fallback'
+    access: read_write
+    lifecycle: prepare_created
+    inheritance: descendants
+  - id: workbuddy-oss-dev
+    source: workbuddy_compatibility
+    path: '{workbuddy_home_dir}/.workbuddy-oss-dev'
+    access: read_write
+    lifecycle: prepare_created
+    inheritance: descendants
+  - id: codebuddy-extension
+    source: workbuddy_compatibility
+    path: '{workbuddy_home_dir}/appdata/local/codebuddyextension'
+    access: read_write
+    lifecycle: prepare_created
+    inheritance: descendants
+  - id: workbuddy-workspace
+    source: workbuddy_compatibility
+    path: '{workbuddy_home_dir}/workbuddy'
+    access: read_write
+    lifecycle: prepare_created
+    inheritance: descendants
+  - id: workbuddy-local-data
+    source: workbuddy_compatibility
+    path: '{workbuddy_localappdata_dir}/workbuddy'
+    access: read_write
+    lifecycle: prepare_created
+    inheritance: descendants
+  - id: workbuddy-node-temp
+    source: workbuddy_compatibility
+    path: '{workbuddy_node_temp_dir}'
+    access: read_write
+    lifecycle: prepare_created
+    inheritance: descendants
+  - id: workbuddy-python-temp
+    source: workbuddy_compatibility
+    path: '{workbuddy_python_temp_dir}'
+    access: read_write
+    lifecycle: prepare_created
+    inheritance: descendants
+  - id: deny-360se-profile
+    source: windows_mandatory
+    path: ${appdata}/360se6/user data
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-bitwarden-desktop
+    source: windows_mandatory
+    path: ${appdata}/bitwarden
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-bitwarden-cli
+    source: windows_mandatory
+    path: ${appdata}/bitwarden cli
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-dingtalk-state
+    source: windows_mandatory
+    path: ${appdata}/dingtalk
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-gcloud
+    source: windows_mandatory
+    path: ${appdata}/gcloud
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-gh
+    source: windows_mandatory
+    path: ${appdata}/github cli
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-feishu-roaming-state
+    source: windows_mandatory
+    path: ${appdata}/larkshell
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-teams-classic
+    source: windows_mandatory
+    path: ${appdata}/microsoft/teams
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-firefox-profiles
+    source: windows_mandatory
+    path: ${appdata}/mozilla/firefox/profiles
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-opera-profile
+    source: windows_mandatory
+    path: ${appdata}/opera software/opera stable
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-signal-desktop
+    source: windows_mandatory
+    path: ${appdata}/signal
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-slack-desktop
+    source: windows_mandatory
+    path: ${appdata}/slack
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-qq-state
+    source: windows_mandatory
+    path: ${appdata}/tencent/qq
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-qqnt-state
+    source: windows_mandatory
+    path: ${appdata}/tencent/qqnt
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-wechat3-state
+    source: windows_mandatory
+    path: ${appdata}/tencent/wechat
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-wecom-state
+    source: windows_mandatory
+    path: ${appdata}/tencent/wxwork
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-wechat4-state
+    source: windows_mandatory
+    path: ${appdata}/tencent/xwechat
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-thunderbird-profiles
+    source: windows_mandatory
+    path: ${appdata}/thunderbird/profiles
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: finsafe-config
+    source: windows_mandatory
+    path: ${finsafe_config_dir}
+    access: read_only
+    lifecycle: existing
+    inheritance: descendants
+  - id: finsafe-install
+    source: windows_mandatory
+    path: ${finsafe_install_dir}
+    access: read_only
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-360chromex-profile
+    source: windows_mandatory
+    path: ${localappdata}/360chromex/chrome/user data
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-brave-profile
+    source: windows_mandatory
+    path: ${localappdata}/bravesoftware/brave-browser/user data
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-feishu-profile
+    source: windows_mandatory
+    path: ${localappdata}/feishu/user data
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: finsafe-root
+    source: windows_mandatory
+    path: ${localappdata}/finsafe
+    access: read_only
+    lifecycle: prepare_created
+    inheritance: descendants
+  - id: deny-chrome-profile
+    source: windows_mandatory
+    path: ${localappdata}/google/chrome/user data
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-feishu-local-state
+    source: windows_mandatory
+    path: ${localappdata}/lark
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-edge-profile
+    source: windows_mandatory
+    path: ${localappdata}/microsoft/edge/user data
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-outlook-data
+    source: windows_mandatory
+    path: ${localappdata}/microsoft/outlook
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-bitwarden-store
+    source: windows_mandatory
+    path: ${localappdata}/packages/8bitsolutionsllc.bitwardendesktop_h4e712dmw3xyy
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-slack-store
+    source: windows_mandatory
+    path: ${localappdata}/packages/com.tinyspeck.slackdesktop_8yrtsj140pw4g
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-teams-store
+    source: windows_mandatory
+    path: ${localappdata}/packages/msteams_8wekyb3d8bbwe
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-sogou-browser-profile
+    source: windows_mandatory
+    path: ${localappdata}/sogou/sogouexplorer/user data
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-qqbrowser-profile
+    source: windows_mandatory
+    path: ${localappdata}/tencent/qqbrowser/user data
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-vivaldi-profile
+    source: windows_mandatory
+    path: ${localappdata}/vivaldi/user data
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-aws
+    source: windows_mandatory
+    path: ${userprofile}/.aws
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-gnupg
+    source: windows_mandatory
+    path: ${userprofile}/.gnupg
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-kube
+    source: windows_mandatory
+    path: ${userprofile}/.kube
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-ssh
+    source: windows_mandatory
+    path: ${userprofile}/.ssh
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-outlook-archives-default
+    source: windows_mandatory
+    path: ${userprofile}/documents/outlook files
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-qq-files-default
+    source: windows_mandatory
+    path: ${userprofile}/documents/tencent files
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-wechat3-files-default
+    source: windows_mandatory
+    path: ${userprofile}/documents/wechat files
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-wecom-data-default
+    source: windows_mandatory
+    path: ${userprofile}/documents/wxwork
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-wecom-files-default
+    source: windows_mandatory
+    path: ${userprofile}/documents/wxwork files
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  - id: deny-wechat4-files-default
+    source: windows_mandatory
+    path: ${userprofile}/documents/xwechat_files
+    access: deny
+    lifecycle: existing
+    inheritance: descendants
+  network:
+    mode: host
+    endpoints: []
+  resources:
+    timeout_ms: max
+    memory_max: max
+    pids_max: max
+    cpu_max: '100000 100000'

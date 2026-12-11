@@ -25,8 +25,8 @@ GitHub token。Geeksfino 组织 token 仅供 FinDesk 维护者使用。
   "schemaVersion": 1,
   "findesk": {
     "package": "findesk-desktop-sdk",
-    "version": "2.1.17",
-    "artifact": "artifacts/findesk-desktop-sdk-2.1.17.tar.gz",
+    "version": "2.1.54",
+    "artifact": "artifacts/findesk-desktop-sdk-2.1.54.tar.gz",
     "integrity": "sha256-<64-hex-chars>"
   }
 }
@@ -42,11 +42,21 @@ GitHub token。Geeksfino 组织 token 仅供 FinDesk 维护者使用。
    （或设置 `brand.assets.macIcon` / `windowsIcon` / `linuxIcon`）。若省略，
    `materialize` 会从 logo 合成安装包图标。
 3. 编辑 `pack/tenant.json`（`productName`、`appId`、`configHome`、语言、插件）。
-4. 可选：在 `integrations` 下配置 ChatKit / FinSkills Hub URL — 见
-   [hub-urls.zh-CN.md](./hub-urls.zh-CN.md)。
-5. 可选：在 `telemetry` 下固定客户 Sentry / OTLP — 见
+4. **Windows FinSAFE 候选配置：** `init-identity` 会写入
+   `pack/finsafe/windows-security.yaml`，并将 `security_domain_id` 设为
+   `<tenantId>.shared`。发 Windows 安装包前务必审阅并按客户收紧策略。
+   **不要**使用 `findesk.shared` 或 `finsafe.shared`。见
+   [packaging.zh-CN.md](./packaging.zh-CN.md)。
+5. **安装包版本：** `init-identity` 把 `release.version` 写成 `0.1.0`（与根目录
+   `package.json` 的 `version` 相同）。每次要发出去的 `dist` / 在线更新前，把两者
+   升到更高 semver — 安装包文件名和关于页用的是 `release.version`。
+6. 使用 Hub 时在 `integrations` 下配置 ChatKit / FinSkills URL — 见
+   [hub-urls.zh-CN.md](./hub-urls.zh-CN.md)。脚手架默认只有 `hubUrlsLocked: false`。
+7. 确认 `policy.computerUse`（按产品选 `optional` / 关闭）以及是否保留
+   `allowedTrustZones` 里的 `external-cloud`。
+8. 可选：在 `telemetry` 下固定客户 Sentry / OTLP — 见
    [telemetry.zh-CN.md](./telemetry.zh-CN.md)。
-6. 若 SKU id 或 shell 基线变更，编辑 `pack/distributions/<id>.json`。
+9. 若 SKU id 或 shell 基线变更，编辑 `pack/distributions/<id>.json`。
 
 `configHome` 隔离运行时数据（例如 `~/.acme`）。不要在多个产品间共用。
 
@@ -58,7 +68,21 @@ bun run materialize   # 将品牌写入已解析的 SDK 树
 bun run start         # 本分发的 Electron 开发启动
 ```
 
-脚本会导出 `FINDESK_DIST_REPO`（本仓库）与 `FINDESK_WHITE_LABEL=1`。
+脚本会导出 `FINDESK_DIST_REPO`（本仓库）与 `FINDESK_WHITE_LABEL=1`，并把
+`FINSAFE_WINDOWS_CANDIDATE` 指到本仓 `pack/finsafe/windows-security.yaml`
+（Windows prepare 需要；`start` / `dist` 会拒绝库存域名）。
+
+## 版本如何固定（不是「拉最新代码链接」）
+
+| 层级 | 固定什么 | 写在哪里 |
+| --- | --- | --- |
+| 分发仓 | **桌面 SDK tarball** 的 URL + `sha256-…` | `findesk.lock.json` → [finogeeks/findesk-std](https://github.com/finogeeks/findesk-std) Releases |
+| SDK 内部 | findesk-core / finclaw / finsafe / officecli 的 **Release 标签** | 发 SDK 时 bake 进包（`package.json` 的 `aioncoreVersion`、`finclawVersion` 等） |
+
+不要把 lock 指到浮动 git 分支或「最新 main」提交 URL。要吃到更新的
+Core/Finclaw/FinSAFE，需要 FinDesk 先发布新的 `findesk-desktop-sdk`，再升本仓
+lock。离线：把同一 tarball 放进 `artifacts/`，`artifact` 写相对路径（见
+[lock-examples.zh-CN.md](./lock-examples.zh-CN.md)）。
 
 ## 可选环境变量
 

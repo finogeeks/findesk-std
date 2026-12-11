@@ -167,13 +167,47 @@ case "$UPDATE_ORIGIN" in
   *) echo "error: --update-origin must be github|generic|external|none" >&2; exit 1 ;;
 esac
 
+case "$TENANT_ID" in
+  findesk|finsafe|example)
+    echo "error: tenant-id '$TENANT_ID' would produce a reserved/scaffold FinSAFE domain (${TENANT_ID}.shared)" >&2
+    exit 1
+    ;;
+esac
+SECURITY_DOMAIN="${TENANT_ID}.shared"
+json_value_guard "security-domain" "$SECURITY_DOMAIN"
+
 mkdir -p \
   "$REPO_DIR/pack/distributions" \
   "$REPO_DIR/pack/assets" \
   "$REPO_DIR/pack/theme" \
+  "$REPO_DIR/pack/finsafe" \
   "$REPO_DIR/plugins" \
   "$REPO_DIR/artifacts" \
   "$REPO_DIR/scripts"
+
+FINSAFE_YAML="$REPO_DIR/pack/finsafe/windows-security.yaml"
+if [[ ! -f "$FINSAFE_YAML" ]]; then
+  echo "error: missing FinSAFE scaffold: $FINSAFE_YAML" >&2
+  echo "  Re-copy from finogeeks/findesk-std/template/pack/finsafe/windows-security.yaml" >&2
+  exit 1
+fi
+TMP_FINSAFE="$(mktemp)"
+awk -v domain="$SECURITY_DOMAIN" '
+  BEGIN { done=0 }
+  /^security_domain_id:/ {
+    print "security_domain_id: " domain
+    done=1
+    next
+  }
+  { print }
+  END {
+    if (done==0) {
+      print "error: security_domain_id line missing in FinSAFE yaml" > "/dev/stderr"
+      exit 1
+    }
+  }
+' "$FINSAFE_YAML" >"$TMP_FINSAFE"
+mv "$TMP_FINSAFE" "$FINSAFE_YAML"
 
 cat >"$REPO_DIR/catalog.json" <<EOF
 {
@@ -218,14 +252,19 @@ cat >"$REPO_DIR/pack/tenant.json" <<EOF
   },
   "release": {
     "channel": "beta",
+    "version": "0.1.0",
     "publishTarget": "${CONFIG_HOME}-releases",
     "signingProfile": "development"${RELEASE_UPDATE}
   },
   "policy": {
-    "allowedTrustZones": ["on-device", "private-cloud"],
+    "allowedTrustZones": ["on-device", "private-cloud", "external-cloud"],
     "defaultTrustZone": "on-device",
     "locale": "en-US",
-    "allowAmbientPathDiscovery": false${POLICY_CLOUD_SURFACES}
+    "allowAmbientPathDiscovery": false,
+    "computerUse": "optional"${POLICY_CLOUD_SURFACES}
+  },
+  "integrations": {
+    "hubUrlsLocked": false
   },
   "plugins": {
     "enable": [],
@@ -321,9 +360,12 @@ echo "✓ Identity written under ${REPO_DIR}"
 echo "    tenant:         ${TENANT_ID}"
 echo "    distribution:   ${DISTRIBUTION_ID}"
 echo "    configHome:     ~/.${CONFIG_HOME}"
+echo "    finsafe domain: ${SECURITY_DOMAIN}"
 echo ""
 echo "Next:"
 echo "  # pin findesk-desktop-sdk in findesk.lock.json (docs/getting-started.md)"
+echo "  # review pack/finsafe/windows-security.yaml for customer Windows policy"
+echo "  # before shipping: bump release.version (= package.json version), hubs, icons, signing"
 echo "  bun run doctor"
 echo "  bun run materialize"
 echo "  bun run start"

@@ -44,11 +44,32 @@ out/<Product>-<distribution-id>-<version>-mac-arm64.zip
 
 确切产品名 / 可执行文件名来自 pack + SDK 的 electron-builder 配置。
 
+## Windows FinSAFE 候选配置
+
+**finsafe 二进制**随桌面 SDK 提供（`resources/bundled-finsafe/`，findesk-std ≥ 2.1.26）。
+**Windows 策略 YAML** 由本分发仓持有：
+
+```text
+pack/finsafe/windows-security.yaml
+```
+
+`init-identity.sh` 将 `security_domain_id` 写成 `<tenantId>.shared`。`start` /
+`dist` 通过 `FINSAFE_WINDOWS_CANDIDATE` 加载该文件，并拒绝库存域名
+（`findesk.shared`、`finsafe.shared`、脚手架 `example.shared`）。`dist` 会把该
+文件拷进 SDK 树的 `resources/finsafe/windows-security.yaml` 再打安装包，结束后
+恢复 SDK 默认文件。
+
+发 Windows 包前按客户收紧 filesystem 规则。策略骨架与 FinDesk 库存候选一致；
+应只改域名与客户差异项。
+
 ## 检查清单
 
 - [ ] `findesk.lock.json` 的 `artifact` + `integrity` 匹配
 - [ ] 附近无 FinDesk 源码时 `bun run doctor` 仍成功
-- [ ] `bun run dist` 完成（会先 materialize）
+- [ ] `pack/finsafe/windows-security.yaml` 使用本产品的 `security_domain_id`
+- [ ] 已升 `release.version`，且与 `package.json` 的 `version` 相同
+- [ ] 发货构建的 `signingProfile` 已是生产配置（不是 `development`）
+- [ ] `bun run dist` 完成（会先 materialize，并注入 FinSAFE 候选）
 - [ ] 窗口标题 / `configHome` 与 `pack/tenant.json` 一致
 - [ ] Hub URL（若配置）：`materialize` 打印 `chatkitHub` / `finskills` — 见 [hub-urls.zh-CN.md](./hub-urls.zh-CN.md)
 - [ ] 遥测（若配置）：`doctor` 接受 DSN；在你们的 Sentry 做 staging 冒烟 — 见 [telemetry.zh-CN.md](./telemetry.zh-CN.md)
@@ -61,6 +82,17 @@ out/<Product>-<distribution-id>-<version>-mac-arm64.zip
 省略时，`materialize` 从 `logo` 合成到 `.materialized/<id>/icons/`。
 生产发货建议使用专用正方形图标。
 
+## `release.version` 与签名
+
+- **版本号：** 保持 `pack/tenant.json` → `release.version` 与根目录 `package.json` 的
+  `version` 相同。每次要替换已发出安装包的构建前，两者都升 semver。缺少
+  `release.version` 时安装包会退回 SDK 版本 — 不能当作本分发的发布号。
+- **`signingProfile`：** 脚手架用 `development` 只适合本地冒烟。发货构建需要 FinDesk
+  （或你们组织）签发的生产签名 / 公证配置。凭证只放环境变量 / CI secrets，不要写进
+  `pack/`。
+- **在线更新：** 正式 `dist` 之后见 [update-feed.zh-CN.md](./update-feed.zh-CN.md)。
+  升主/次版本时，替换上一版安装包前可能还要过你们舰队约定的验收门禁（问 FinDesk 对接人）。
+
 ## 排查
 
 | 现象 | 可能原因 |
@@ -69,6 +101,7 @@ out/<Product>-<distribution-id>-<version>-mac-arm64.zip
 | Integrity mismatch | lock 中 tarball 或摘要错误 |
 | `aioncore binary not found` / 对 Geeksfino/findesk-core curl 404 | 该架构未 bake、错误的 `FINDESK_PLATFORM`，或损坏的 `~/.cache/findesk/platforms/<version>` — 见下方清单。正常 findesk-std pin **不需要** Geeksfino `GH_TOKEN`。 |
 | `finsafe binary not configured` / 沙箱不可用 / FinSAFE 拒绝导致 LLM 配置失败 | findesk-std **< 2.1.26** 未含 `bundled-finsafe` / `bundled-finclaw`。将 lock 升到 ≥ 2.1.26；本地迭代可用 `FINDESK_PLATFORM=<findesk monorepo>` 并先 `bun run prepare:findesk`。见技能 `dist-packaging`。 |
+| `white-label FinSAFE candidate missing` / 仍落在 `findesk.shared` | 补全 `pack/finsafe/windows-security.yaml`（`init-identity`）；不要留着 `example.shared`。 |
 | 索要 Geeksfino `GH_TOKEN` | 覆盖了 SDK 已 bake 的后端版本，或私有 URL 未设 `FINDESK_ARTIFACT_TOKEN` |
 | UI 中缺少插件 | id 未进 `pack/tenant.json` 的 `plugins.enable`，或包缺少 `findesk.pluginId` |
 

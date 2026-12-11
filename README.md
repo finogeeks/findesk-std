@@ -27,13 +27,33 @@ bash scripts/init-identity.sh \
   --product-name "Acme Desk"
 ```
 
-Then pin the desktop SDK (below), replace `pack/assets/`, and run:
+Then:
+
+1. Pin the desktop SDK from a **Release** `.lock.snippet.json` into `findesk.lock.json`
+   (URL + `sha256-…` — not a floating git branch). See below.
+2. Replace `pack/assets/` (logo; prefer dedicated installer icons for shipping).
+3. Review `pack/tenant.json`: `release.version`, hubs, `policy.computerUse`, trust zones.
+4. Review `pack/finsafe/windows-security.yaml` (product `security_domain_id`, never
+   `findesk.shared` / `finsafe.shared`).
+5. Run:
 
 ```bash
 bun run doctor
 bun run materialize
 bun run start
 ```
+
+Before shipping an installer: bump `release.version` (= root `package.json` `version`),
+set a production `signingProfile`, and configure online update if needed
+([update-feed](./template/docs/update-feed.md)).
+
+| Checklist | Doc |
+| --- | --- |
+| SDK pin | [getting-started](./template/docs/getting-started.md) · [lock-examples](./template/docs/lock-examples.md) |
+| Windows FinSAFE + packaging | [packaging](./template/docs/packaging.md) |
+| Hub URLs | [hub-urls](./template/docs/hub-urls.md) |
+| Online update | [update-feed](./template/docs/update-feed.md) |
+| Private plugins / agent MCP | [plugin-tools](./template/docs/plugin-tools.md) |
 
 Template docs live under [`template/docs/`](./template/docs/)
 ([中文](./template/docs/README.zh-CN.md)), including hub URLs,
@@ -47,6 +67,10 @@ Template docs live under [`template/docs/`](./template/docs/)
 adapters).
 Agent skills after scaffold: `dist-packaging`, `dist-private-plugin` (see
 `template/AGENTS.md`).
+
+This repo (`findesk-std`) is the **SDK + template intake**, not a sample white-label
+product. Product samples (brand, private plugins, agent seeds) live in separate
+distribution repositories.
 
 FinDesk engineers with a private checkout can use the equivalent:
 
@@ -75,8 +99,8 @@ tooling — you do not need separate product checkouts.
   "schemaVersion": 1,
   "findesk": {
     "package": "findesk-desktop-sdk",
-    "version": "2.1.21",
-    "artifact": "https://github.com/finogeeks/findesk-std/releases/download/v2.1.21/findesk-desktop-sdk-2.1.21.tar.gz",
+    "version": "2.1.54",
+    "artifact": "https://github.com/finogeeks/findesk-std/releases/download/v2.1.54/findesk-desktop-sdk-2.1.54.tar.gz",
     "integrity": "sha256-<64-hex-chars>"
   }
 }

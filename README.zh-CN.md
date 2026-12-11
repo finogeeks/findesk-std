@@ -26,13 +26,32 @@ bash scripts/init-identity.sh \
   --product-name "Acme Desk"
 ```
 
-然后固定桌面 SDK 版本（见下文），替换 `pack/assets/`，并运行：
+然后：
+
+1. 用 Release 的 `.lock.snippet.json` 写入 `findesk.lock.json`（URL + `sha256-…`，
+   **不要**钉 git 分支）。见下文。
+2. 替换 `pack/assets/`（logo；发货建议用专用安装包图标）。
+3. 审阅 `pack/tenant.json`：`release.version`、Hub、`policy.computerUse`、信任区。
+4. 审阅 `pack/finsafe/windows-security.yaml`（必须是本产品 `security_domain_id`，
+   不要用 `findesk.shared` / `finsafe.shared`）。
+5. 运行：
 
 ```bash
 bun run doctor
 bun run materialize
 bun run start
 ```
+
+发安装包前：升 `release.version`（与根目录 `package.json` 的 `version` 同号）、换成生产
+`signingProfile`，需要时再配在线更新（[update-feed](./template/docs/update-feed.zh-CN.md)）。
+
+| 检查项 | 文档 |
+| --- | --- |
+| SDK pin | [getting-started](./template/docs/getting-started.zh-CN.md) · [lock-examples](./template/docs/lock-examples.zh-CN.md) |
+| Windows FinSAFE + 打包 | [packaging](./template/docs/packaging.zh-CN.md) |
+| Hub URL | [hub-urls](./template/docs/hub-urls.zh-CN.md) |
+| 在线更新 | [update-feed](./template/docs/update-feed.zh-CN.md) |
+| 私有插件 / 智能体 MCP | [plugin-tools](./template/docs/plugin-tools.zh-CN.md) |
 
 模板文档见 [`template/docs/`](./template/docs/)（[中文索引](./template/docs/README.zh-CN.md)），
 含 Hub URL、[`telemetry`](./template/docs/telemetry.zh-CN.md)（Sentry / OTLP pack 配置）、
@@ -43,6 +62,9 @@ bun run start
 `agentSeed` 挂载），以及
 [`update-feed`](./template/docs/update-feed.zh-CN.md)（在线升级源与发布适配器）。
 脚手架后的 Agent 技能：`dist-packaging`、`dist-private-plugin`（见 `template/AGENTS.md`）。
+
+本仓库（`findesk-std`）是 **SDK + 模板摄入通道**，不是某个白标产品样板。品牌、私有插件、
+智能体种子在各自的分发仓库里。
 
 持有私有 checkout 的 FinDesk 工程师可使用等价命令：
 
@@ -70,8 +92,8 @@ manifest）。其余 prepare 阶段拉取由 SDK 工具处理——你**不需�
   "schemaVersion": 1,
   "findesk": {
     "package": "findesk-desktop-sdk",
-    "version": "2.1.21",
-    "artifact": "https://github.com/finogeeks/findesk-std/releases/download/v2.1.21/findesk-desktop-sdk-2.1.21.tar.gz",
+    "version": "2.1.54",
+    "artifact": "https://github.com/finogeeks/findesk-std/releases/download/v2.1.54/findesk-desktop-sdk-2.1.54.tar.gz",
     "integrity": "sha256-<64-hex-chars>"
   }
 }

@@ -43,11 +43,34 @@ out/<Product>-<distribution-id>-<version>-mac-arm64.zip
 
 Exact product / executable names come from the pack + SDK electron-builder config.
 
+## Windows FinSAFE candidate
+
+The **finsafe binary** ships inside the desktop SDK (`resources/bundled-finsafe/`,
+findesk-std ≥ 2.1.26). The **Windows policy YAML** is owned by this distribution
+repo:
+
+```text
+pack/finsafe/windows-security.yaml
+```
+
+`init-identity.sh` sets `security_domain_id` to `<tenantId>.shared`. `start` /
+`dist` load that file via `FINSAFE_WINDOWS_CANDIDATE` and refuse stock domains
+(`findesk.shared`, `finsafe.shared`, scaffold `example.shared`). `dist` copies
+the file into the SDK tree’s `resources/finsafe/windows-security.yaml` for the
+installer, then restores the SDK default afterward.
+
+Tighten filesystem deny/allow rules per customer before shipping Windows builds.
+Policy shape matches FinDesk’s stock candidate; only the domain and customer
+deltas should differ.
+
 ## Checklist
 
 - [ ] `findesk.lock.json` has matching `artifact` + `integrity`
 - [ ] `bun run doctor` succeeds without FinDesk source nearby
-- [ ] `bun run dist` completes (materialize runs first)
+- [ ] `pack/finsafe/windows-security.yaml` uses this product’s `security_domain_id`
+- [ ] `release.version` bumped and matches `package.json` `version`
+- [ ] `signingProfile` is production (not `development`) for shipping builds
+- [ ] `bun run dist` completes (materialize runs first; FinSAFE candidate injected)
 - [ ] Window title / `configHome` match `pack/tenant.json`
 - [ ] Hub URLs (if set): `materialize` prints `chatkitHub` / `finskills` — see [hub-urls.md](./hub-urls.md)
 - [ ] Telemetry (if set): `doctor` accepts DSN; staging smoke in your Sentry — see [telemetry.md](./telemetry.md)
@@ -60,6 +83,19 @@ Optional in `pack/tenant.json` → `brand.assets`: `macIcon`, `windowsIcon`, `li
 When omitted, `materialize` synthesizes from `logo` into `.materialized/<id>/icons/`.
 Prefer dedicated square icons for production shipping.
 
+## `release.version` and signing
+
+- **Semver:** Keep `pack/tenant.json` → `release.version` equal to root `package.json`
+  `version`. Bump both before any installer that replaces a previously shipped build.
+  Missing `release.version` makes the package fall back to the SDK version — do not
+  treat that as your distribution’s release.
+- **`signingProfile`:** Scaffold uses `development` for local smoke only. Shipping
+  builds need the profile FinDesk (or your org) issued for production codesign /
+  notarization. Credentials stay in the environment / CI secrets — never in `pack/`.
+- **Online update:** After a real `dist`, see [update-feed.md](./update-feed.md).
+  Major/minor bumps may also require an external acceptance suite before you replace
+  the previous installer (ask your FinDesk contact for the gate used by your fleet).
+
 ## Troubleshooting
 
 | Symptom | Likely cause |
@@ -68,6 +104,7 @@ Prefer dedicated square icons for production shipping.
 | Integrity mismatch | Wrong tarball or digest in the lock |
 | `aioncore binary not found` / curl 404 on Geeksfino/findesk-core | SDK bake missing for that arch, wrong `FINDESK_PLATFORM`, or corrupt `~/.cache/findesk/platforms/<version>` — see checklist below. Customers should **not** need Geeksfino `GH_TOKEN` for a normal findesk-std pin. |
 | `finsafe binary not configured` / sandbox unavailable / LLM provider config fails via FinSAFE refuse | findesk-std **< 2.1.26** omitted `bundled-finsafe` / `bundled-finclaw`. Bump lock to ≥ 2.1.26, or for local iteration use `FINDESK_PLATFORM=<findesk monorepo>` after `bun run prepare:findesk`. See skill `dist-packaging`. |
+| `white-label FinSAFE candidate missing` / still on `findesk.shared` | Add or finish `pack/finsafe/windows-security.yaml` (`init-identity`); do not leave `example.shared`. |
 | Wants Geeksfino `GH_TOKEN` | Overriding backend version away from the SDK-baked pin, or pinning a private URL without `FINDESK_ARTIFACT_TOKEN` |
 | Plugin missing in UI | Id not in `pack/tenant.json` `plugins.enable`, or package missing `findesk.pluginId` |
 
