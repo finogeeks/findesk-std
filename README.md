@@ -99,8 +99,8 @@ tooling — you do not need separate product checkouts.
   "schemaVersion": 1,
   "findesk": {
     "package": "findesk-desktop-sdk",
-    "version": "2.1.54",
-    "artifact": "https://github.com/finogeeks/findesk-std/releases/download/v2.1.54/findesk-desktop-sdk-2.1.54.tar.gz",
+    "version": "2.1.55",
+    "artifact": "https://github.com/finogeeks/findesk-std/releases/download/v2.1.55/findesk-desktop-sdk-2.1.55.tar.gz",
     "integrity": "sha256-<64-hex-chars>"
   }
 }

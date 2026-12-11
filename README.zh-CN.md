@@ -92,8 +92,8 @@ manifest）。其余 prepare 阶段拉取由 SDK 工具处理——你**不需�
   "schemaVersion": 1,
   "findesk": {
     "package": "findesk-desktop-sdk",
-    "version": "2.1.54",
-    "artifact": "https://github.com/finogeeks/findesk-std/releases/download/v2.1.54/findesk-desktop-sdk-2.1.54.tar.gz",
+    "version": "2.1.55",
+    "artifact": "https://github.com/finogeeks/findesk-std/releases/download/v2.1.55/findesk-desktop-sdk-2.1.55.tar.gz",
     "integrity": "sha256-<64-hex-chars>"
   }
 }

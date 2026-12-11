@@ -23,8 +23,8 @@ Edit `findesk.lock.json`. Offline and online examples: [lock-examples.md](./lock
   "schemaVersion": 1,
   "findesk": {
     "package": "findesk-desktop-sdk",
-    "version": "2.1.54",
-    "artifact": "artifacts/findesk-desktop-sdk-2.1.54.tar.gz",
+    "version": "2.1.55",
+    "artifact": "artifacts/findesk-desktop-sdk-2.1.55.tar.gz",
     "integrity": "sha256-<64-hex-chars>"
   }
 }

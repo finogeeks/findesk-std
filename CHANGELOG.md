@@ -6,6 +6,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions match t
 
 ## [Unreleased]
 
+## [2.1.55] - 2026-12-11
+
+### Changed
+
+- Pin `finclawVersion` → `v0.15.1`. Turn endings carry a stable stop source, including when a stream ends without a visible terminal frame. Unanswered clarification cards expire on their own, and cancelling a pending card ends the wait promptly.
+- Pin `finsafeVersion` → `v0.11.90`.
+
+### Bundled components
+
+- `findesk-core`: `v0.1.60-findesk-core.12`
+- `finclawVersion`: `v0.15.1`
+- `finsafeVersion`: `v0.11.90`
+- `officecliVersion`: `v1.0.145`
+
 ## [2.1.54] - 2026-12-11
 
 ### Changed
